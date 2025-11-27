@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Payment Summary</h2>
+
+    <div class="summary-card">
+        <h3>Service Details</h3>
+        <ul class="summary-list">
+            {% for service in services %}
+            <li>{{ service }}</li>
+            {% endfor %}
+        </ul>
+
+        <div class="total-row">
+            <span>Total Amount:</span>
+            <span class="amount">₹{{ total_cost }}</span>
+        </div>
+    </div>
+
+    <form action="{{ url_for('generate_bill') }}" method="POST" class="payment-form">
+        <div class="form-group checkbox-group">
+            <input type="checkbox" id="advance_paid" name="advance_paid" value="yes">
+            <label for="advance_paid">Pay Advance (₹500)</label>
+        </div>
+
+        <p class="note">Note: Advance payment will be deducted from the final bill.</p>
+
+        <button type="submit" class="btn">Confirm & Generate Bill</button>
+    </form>
+</div>
+
+<style>
+    .summary-card {
+        background: #2a2a2a;
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-bottom: 2rem;
+        border: 1px solid #444;
+    }
+
+    .summary-list {
+        list-style: none;
+        margin: 1rem 0;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #444;
+    }
+
+    .summary-list li {
+        padding: 0.5rem 0;
+        color: #ccc;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .amount {
+        color: var(--primary-color);
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #333;
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .checkbox-group input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--primary-color);
+    }
+
+    .checkbox-group label {
+        margin-bottom: 0;
+        color: #fff;
+    }
+
+    .note {
+        font-size: 0.9rem;
+        color: #888;
+        margin-top: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+</style>
+{% endblock %}

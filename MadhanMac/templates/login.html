@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Customer Login</h2>
+    {% if error %}
+    <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    <form action="{{ url_for('login') }}" method="POST">
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter 10-digit number" required pattern="[0-9]{10}">
+        </div>
+
+        <div class="form-group">
+            <label for="vehicle_name">Vehicle Name</label>
+            <input type="text" id="vehicle_name" name="vehicle_name" placeholder="e.g. Splendor, Activa" required>
+        </div>
+
+        <div class="form-group">
+            <label for="reg_number">Registered Number</label>
+            <input type="text" id="reg_number" name="reg_number" placeholder="e.g. TN-01-AB-1234" required>
+        </div>
+
+        <button type="submit" class="btn">Login & Select Services</button>
+    </form>
+</div>
+{% endblock %}
